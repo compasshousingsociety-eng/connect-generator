@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trishoka QR Generator</title>
+
+<!-- QR Code Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#2563eb,#0f172a);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:450px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    text-align:center;
+}
+
+h1{
+    color:#2563eb;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    font-size:16px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus{
+    border-color:#2563eb;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.generate-btn{
+    background:#2563eb;
+    color:#fff;
+}
+
+.generate-btn:hover{
+    background:#1d4ed8;
+}
+
+.download-btn{
+    background:#16a34a;
+    color:#fff;
+    display:none;
+}
+
+.download-btn:hover{
+    background:#15803d;
+}
+
+#qrcode{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+}
+
+#qrcode canvas,
+#qrcode img{
+    padding:10px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+.footer{
+    margin-top:20px;
+    color:#666;
+    font-size:14px;
+}
+
+@media(max-width:500px){
+
+.container{
+    padding:20px;
+}
+
+h1{
+    font-size:24px;
+}
+
+button{
+    font-size:15px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📱 Trishoka QR Generator</h1>
+
+<input
+type="text"
+id="text"
+placeholder="Enter Text or URL">
+
+<button
+class="generate-btn"
+onclick="generateQR()">
+Generate QR Code
+</button>
+
+<div id="qrcode"></div>
+
+<button
+id="downloadBtn"
+class="download-btn"
+onclick="downloadQR()">
+Download JPG
+</button>
+
+<div class="footer">
+Developed using HTML, CSS & JavaScript
+</div>
+
+</div>
+
+<script>
+
+function generateQR(){
+
+    const text=document.getElementById("text").value.trim();
+
+    if(text===""){
+        alert("Please enter text or URL.");
+        return;
+    }
+
+    document.getElementById("qrcode").innerHTML="";
+
+    new QRCode(document.getElementById("qrcode"),{
+
+        text:text,
+
+        width:250,
+
+        height:250,
+
+        colorDark:"#000000",
+
+        colorLight:"#ffffff",
+
+        correctLevel:QRCode.CorrectLevel.H
+
+    });
+
+    setTimeout(function(){
+
+        document.getElementById("downloadBtn").style.display="block";
+
+    },300);
+
+}
+
+// Download as JPG
+function downloadQR(){
+
+    const canvas=document.querySelector("#qrcode canvas");
+
+    if(!canvas){
+
+        alert("Please generate a QR Code first.");
+
+        return;
+
+    }
+
+    // Create JPG canvas
+    const jpgCanvas=document.createElement("canvas");
+
+    jpgCanvas.width=canvas.width;
+
+    jpgCanvas.height=canvas.height;
+
+    const ctx=jpgCanvas.getContext("2d");
+
+    // White background
+    ctx.fillStyle="#ffffff";
+
+    ctx.fillRect(0,0,jpgCanvas.width,jpgCanvas.height);
+
+    // Draw QR Code
+    ctx.drawImage(canvas,0,0);
+
+    // Convert to JPG
+    const image=jpgCanvas.toDataURL("image/jpeg",1.0);
+
+    // Download
+    const link=document.createElement("a");
+
+    link.href=image;
+
+    link.download="Trishoka_QR_Code.jpg";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+}
+
+// Press Enter to Generate
+document.getElementById("text").addEventListener("keypress",function(event){
+
+    if(event.key==="Enter"){
+
+        generateQR();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
